@@ -1,4 +1,4 @@
-import { Center, Stack } from '@roeybiran/every-layout-styled-components';
+import { Center, Stack } from '@/components/everyLayout';
 import fs from 'fs';
 import { glob } from 'glob';
 import Markdown from 'markdown-to-jsx';
@@ -7,7 +7,7 @@ import type {
 	GetStaticPropsContext,
 	InferGetStaticPropsType,
 } from 'next';
-import Image from 'next/image';
+import Image from "next/image";
 import path, { join } from 'path';
 import { useRef } from 'react';
 import styled from 'styled-components';
@@ -30,19 +30,21 @@ export default function CraftTopic({
 	const wrapperRef = useRef(null);
 	useStagger(wrapperRef);
 	return (
-		<>
-			<DefaultMeta pageTitle={title} />
-			<Wrapper ref={wrapperRef} data-stagger>
+        <>
+            <DefaultMeta pageTitle={title} />
+            <Wrapper ref={wrapperRef} data-stagger>
 				<Stack>
 					<div className="img-container hero">
 						<Image
-							src={src}
-							layout="fill"
-							blurDataURL={blurDataUrl}
-							alt={title}
-							placeholder="blur"
-							objectFit="cover"
-						/>
+                            src={src}
+                            blurDataURL={blurDataUrl}
+                            alt={title}
+                            placeholder="blur"
+                            fill
+                            sizes="100vw"
+                            style={{
+                                objectFit: "cover"
+                            }} />
 					</div>
 					<Center gutters="var(--s0)">
 						<Stack space="var(--s2)" data-stagger>
@@ -71,8 +73,8 @@ export default function CraftTopic({
 					</Center>
 				</Stack>
 			</Wrapper>
-		</>
-	);
+        </>
+    );
 }
 
 const craftDir = join(CMS_PATH, 'craft');

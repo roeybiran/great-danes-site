@@ -1,7 +1,8 @@
+import type { ThreeElements } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import React, { useRef } from 'react';
 import * as THREE from 'three';
-import { GLTF } from 'three/examples/jsm/loaders/GLTFLoader';
+import { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 const modelPath = '/models/ch25.glb';
 useGLTF.preload(modelPath);
@@ -23,8 +24,8 @@ type GLTFResult = GLTF & {
 	};
 };
 
-export default function Model(props: JSX.IntrinsicElements['group']) {
-	const group = useRef<THREE.Group>();
+export default function Model(props: ThreeElements['group']) {
+	const group = useRef<THREE.Group>(null);
 	const { nodes, materials } = useGLTF(modelPath) as unknown as GLTFResult;
 	return (
 		<group

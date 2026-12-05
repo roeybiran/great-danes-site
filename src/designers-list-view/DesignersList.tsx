@@ -1,4 +1,4 @@
-import { Center, Grid, Stack } from '@roeybiran/every-layout-styled-components';
+import { Center, Grid, Stack } from '@/components/everyLayout';
 import Link from 'next/link';
 import styled from 'styled-components';
 import getProps from './getProps';

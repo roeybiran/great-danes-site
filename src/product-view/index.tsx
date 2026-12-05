@@ -1,4 +1,4 @@
-import { Center, Stack } from '@roeybiran/every-layout-styled-components';
+import { Center, Stack } from '@/components/everyLayout';
 import Markdown from 'markdown-to-jsx';
 import Link from 'next/link';
 import { useRef } from 'react';
@@ -21,9 +21,9 @@ export default function ProductView({ product }: any) {
 	useStagger(wrapperRef, false);
 
 	return (
-		<>
-			<DefaultMeta pageTitle={name ?? UNKNOWN_MODEL} />
-			<CanvasContainer>
+        <>
+            <DefaultMeta pageTitle={name ?? UNKNOWN_MODEL} />
+            <CanvasContainer>
 				<div className="inner">
 					{models[id] && (
 						<BaseScene>
@@ -32,12 +32,12 @@ export default function ProductView({ product }: any) {
 					)}
 				</div>
 				<div>
-					<Link href="#header">
-						<a className="txt-m">Info</a>
+					<Link href="#header" className="txt-m">
+						Info
 					</Link>
 				</div>
 			</CanvasContainer>
-			<Wrapper ref={wrapperRef}>
+            <Wrapper ref={wrapperRef}>
 				<Center max="none" gutters="var(--s0)">
 					<header id="header" data-stagger>
 						<h1 className="txt-l">{name ?? UNKNOWN_MODEL}</h1>
@@ -58,8 +58,8 @@ export default function ProductView({ product }: any) {
 					</Stack>
 				</Center>
 			</Wrapper>
-		</>
-	);
+        </>
+    );
 }
 
 const CanvasContainer = styled.div`

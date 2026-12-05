@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from "next/image";
 import styled from 'styled-components';
 
 const Wrapper = styled.div`
@@ -17,11 +17,13 @@ export default function HeroImage({ img }: Props) {
       <Image
         src={img.src}
         alt={img.alt}
-        layout="fill"
         blurDataURL={img.blurDataUrl}
         placeholder="blur"
-        objectFit="cover"
-      />
+        fill
+        sizes="100vw"
+        style={{
+          objectFit: "cover"
+        }} />
     </Wrapper>
   ) : null;
 }

@@ -1,7 +1,8 @@
+import type { ThreeElements } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import React, { useRef } from 'react';
 import * as THREE from 'three';
-import { GLTF } from 'three/examples/jsm/loaders/GLTFLoader';
+import { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import ModelHighlights from './ModelHighlights';
 
 type GLTFResult = GLTF & {
@@ -15,7 +16,7 @@ type GLTFResult = GLTF & {
 	};
 };
 
-type Props = JSX.IntrinsicElements['group'] & {
+type Props = ThreeElements['group'] & {
 	showHighlights: boolean;
 };
 
@@ -41,7 +42,7 @@ const modelPath = '/cms/archive/Hans Wegner/works/CH24/model.glb';
 useGLTF.preload(modelPath);
 
 export default function Model({ showHighlights, ...props }: Props) {
-	const group = useRef<THREE.Group>();
+	const group = useRef<THREE.Group>(null);
 	const { nodes, materials } = useGLTF(modelPath) as unknown as GLTFResult;
 
 	return (

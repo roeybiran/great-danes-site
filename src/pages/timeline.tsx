@@ -2,11 +2,11 @@ import BackToTop from '../components/BackToTop';
 import DefaultMeta from '../components/DefaultMeta';
 import StyledBlockquote from '../components/StyledBlockquote';
 import useStagger from '../hooks/useStagger';
-import { Center } from '@roeybiran/every-layout-styled-components';
+import { Center } from '@/components/everyLayout';
 import { readFileSync } from 'fs';
 import Markdown from 'markdown-to-jsx';
 import type { InferGetStaticPropsType } from 'next';
-import Image from 'next/image';
+import Image from "next/image";
 import { join } from 'path';
 import React, { useRef } from 'react';
 import styled from 'styled-components';
@@ -44,9 +44,9 @@ export default function Timeline({
 	const wrapperRef = useRef(null);
 	useStagger(wrapperRef);
 	return (
-		<>
-			<DefaultMeta pageTitle="Timeline" />
-			<Wrapper ref={wrapperRef}>
+        <>
+            <DefaultMeta pageTitle="Timeline" />
+            <Wrapper ref={wrapperRef}>
 				<Markdown
 					options={{
 						wrapper: function Wrapper({ children, ...props }) {
@@ -100,16 +100,18 @@ export default function Timeline({
 									};
 									if (src in mapping) {
 										return (
-											<div className="next-image">
-												<Image
-													src={mapping[src as keyof typeof mapping]}
-													alt={alt as string}
-													placeholder="blur"
-													layout="fill"
-													objectFit="cover"
-												/>
-											</div>
-										);
+                                            <div className="next-image">
+                                                <Image
+                                                    src={mapping[src as keyof typeof mapping]}
+                                                    alt={alt as string}
+                                                    placeholder="blur"
+                                                    fill
+                                                    sizes="100vw"
+                                                    style={{
+                                                        objectFit: "cover"
+                                                    }} />
+                                            </div>
+                                        );
 									}
 									throw new Error(`Unhandled embedded MD image: ${src}`);
 								}
@@ -125,8 +127,8 @@ export default function Timeline({
 					{data}
 				</Markdown>
 			</Wrapper>
-		</>
-	);
+        </>
+    );
 }
 
 export const getStaticProps = async () => {

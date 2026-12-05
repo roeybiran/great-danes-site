@@ -1,6 +1,6 @@
-import { Stack } from '@roeybiran/every-layout-styled-components';
+import { Stack } from '@/components/everyLayout';
 import { READ_MORE, UNKNOWN_MODEL } from '../../constants';
-import Image from 'next/image';
+import Image from "next/image";
 import styled from 'styled-components';
 import Link from 'next/link';
 
@@ -25,18 +25,21 @@ export default function ProductCard({
 	slug,
 }: Props) {
 	return (
-		<Wrapper>
-			<Stack>
+        <Wrapper>
+            <Stack>
 				<div className={`img-container${isReady ? '' : ' read-more'}`}>
 					<Image
-						alt={name ?? id}
-						src={thumb.src}
-						width={72}
-						height={72}
-						objectFit="contain"
-						blurDataURL={thumb.blurDataUrl}
-						placeholder="blur"
-					/>
+                        alt={name ?? id}
+                        src={thumb.src}
+                        width={72}
+                        height={72}
+                        blurDataURL={thumb.blurDataUrl}
+                        placeholder="blur"
+                        style={{
+                            maxWidth: "100%",
+                            height: "auto",
+                            objectFit: "contain"
+                        }} />
 				</div>
 				<div>
 					<p className={name ? 'title uppercased' : 'unknown'}>
@@ -46,14 +49,14 @@ export default function ProductCard({
 					{isReady && (
 						<p className="read-more uppercased">
 							<Link href={slug}>
-								<a>{READ_MORE}</a>
+								{READ_MORE}
 							</Link>
 						</p>
 					)}
 				</div>
 			</Stack>
-		</Wrapper>
-	);
+        </Wrapper>
+    );
 }
 
 const Wrapper = styled.div`

@@ -1,4 +1,4 @@
-import { Center } from '@roeybiran/every-layout-styled-components';
+import { Center } from '@/components/everyLayout';
 import Markdown from 'markdown-to-jsx';
 
 export default function TextSegment({ text }: { text: string }) {

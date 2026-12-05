@@ -1,5 +1,5 @@
-import { Center } from '@roeybiran/every-layout-styled-components';
-import Image from 'next/image';
+import { Center } from '@/components/everyLayout';
+import Image from "next/image";
 import styled from 'styled-components';
 
 const Figure = styled.figure`
@@ -17,12 +17,12 @@ export default function ImageSegment({ img }: { img: CustomImage }) {
           src={img.src}
           placeholder="blur"
           blurDataURL={img.blurDataUrl}
-          layout="fill"
-          // width={img.width}
-          // height={img.height}
-          objectFit="contain"
           alt={img.alt}
-        />
+          fill
+          sizes="100vw"
+          style={{
+            objectFit: "contain"
+          }} />
       </Figure>
     </Center>
   );

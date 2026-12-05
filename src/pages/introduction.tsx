@@ -3,7 +3,7 @@ import Scene from '../introduction-view/IntroductionScene';
 import DefaultMeta from '../components/DefaultMeta';
 import NextLinkOrAnchor from '../introduction-view/NextLinkOrAnchor';
 import useStagger from '../hooks/useStagger';
-import { Center } from '@roeybiran/every-layout-styled-components';
+import { Center } from '@/components/everyLayout';
 import { readFileSync } from 'fs';
 import Markdown from 'markdown-to-jsx';
 import { InferGetStaticPropsType } from 'next';

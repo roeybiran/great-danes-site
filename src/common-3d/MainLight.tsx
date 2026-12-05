@@ -1,7 +1,7 @@
 import { useHelper } from '@react-three/drei';
 import { useControls } from 'leva';
 import { useRef } from 'react';
-import { CameraHelper } from 'three';
+import { CameraHelper, OrthographicCamera } from 'three';
 import { DEFAULTS as constants } from '../constants';
 
 interface Props {
@@ -24,9 +24,9 @@ export default function MainLight(props: Props) {
 		shdwCamHelper: false,
 	});
 
-	const shadowCameraRef = useRef();
+	const shadowCameraRef = useRef<OrthographicCamera>(null!);
 
-	useHelper(shadowCameraRef, levaProps.shdwCamHelper ? CameraHelper : null);
+	useHelper(levaProps.shdwCamHelper && shadowCameraRef, CameraHelper);
 
 	return (
 		<>

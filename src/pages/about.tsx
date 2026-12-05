@@ -1,4 +1,4 @@
-import { Center, Stack } from '@roeybiran/every-layout-styled-components';
+import { Center, Stack } from '@/components/everyLayout';
 import styled from 'styled-components';
 import pkg from '../../package.json';
 import DefaultMeta from '../components/DefaultMeta';

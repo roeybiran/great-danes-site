@@ -1,4 +1,4 @@
-import { Center, Stack } from '@roeybiran/every-layout-styled-components';
+import { Center, Stack } from '@/components/everyLayout';
 import fs from 'fs';
 import type { InferGetStaticPropsType } from 'next';
 import Link from 'next/link';
@@ -23,9 +23,9 @@ export default function Page({
 	useStagger(wrapperRef);
 
 	return (
-		<>
-			<DefaultMeta pageTitle="Craft" />
-			<Wrapper ref={wrapperRef} className="sans">
+        <>
+            <DefaultMeta pageTitle="Craft" />
+            <Wrapper ref={wrapperRef} className="sans">
 				{data.map(({ video, poster }) => (
 					<div
 						key={video}
@@ -63,7 +63,7 @@ export default function Page({
 							>
 								{isReady ? (
 									<Link href={`/craft/${topic.toLowerCase()}`}>
-										<a>{topic}</a>
+										{topic}
 									</Link>
 								) : (
 									<>
@@ -78,8 +78,8 @@ export default function Page({
 					</Stack>
 				</Center>
 			</Wrapper>
-		</>
-	);
+        </>
+    );
 }
 
 const Wrapper = styled.div`

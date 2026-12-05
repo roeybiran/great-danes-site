@@ -1,5 +1,9 @@
 import fs from 'fs';
 import { glob } from 'glob';
+
+// glob 7 returned paths sorted; newer versions don't.
+const sortedGlob = (pattern: string) =>
+	glob.sync(pattern).sort((a, b) => a.localeCompare(b, 'en'));
 import matter from 'gray-matter';
 import { ARCHIVE_PATH, UNKNOWN_MODEL } from '../constants';
 import prepareForNextImage from '../util/prepareForNextImage';
@@ -10,7 +14,7 @@ import normalized from '../util/normalize';
 export default async function fetchAllItems() {
 	const designerPrefix = '/designer';
 	return await Promise.all(
-		glob.sync(join(process.cwd(), ARCHIVE_PATH, '*')).map(async (_path) => {
+		sortedGlob(join(process.cwd(), ARCHIVE_PATH, '*')).map(async (_path) => {
 			const designerName = _path.split(path.sep).slice(-1)[0];
 			const id = designerName;
 			const thumb = await prepareForNextImage(join(_path, 'avatar.jpg'));
@@ -19,7 +23,7 @@ export default async function fetchAllItems() {
 			const type = 'designer';
 
 			const products = await Promise.all(
-				glob.sync(join(_path, 'works', '**/thumb.png')).map(async (_path) => {
+				sortedGlob(join(_path, 'works', '**/thumb.png')).map(async (_path) => {
 					const type = 'product';
 					const thumb = await prepareForNextImage(_path);
 					const split = _path.split(path.sep);

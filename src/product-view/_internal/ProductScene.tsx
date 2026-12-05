@@ -5,7 +5,7 @@ import Controls from '../../common-3d/Controls';
 export default function Scene({ children }: { children: React.ReactNode }) {
 	return (
 		<>
-			<Stage intensity={0.1}>
+			<Stage intensity={0.1} adjustCamera={2}>
 				<Controls
 					minPolarAngle={0}
 					maxPolarAngle={Math.PI / 2}

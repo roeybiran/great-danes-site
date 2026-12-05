@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from "next/image";
 import styled from 'styled-components';
 
 const Wrapper = styled.header`
@@ -24,7 +24,7 @@ export default function DesignerHeader({ name, avatar }: Props) {
     <Wrapper>
       {avatar && (
         <div className="avatar-container">
-          <Image alt={name} src={avatar.src} className="avatar" layout="fill" />
+          <Image alt={name} src={avatar.src} className="avatar" fill sizes="100vw" />
         </div>
       )}
       <h1 className="txt-l">{name}</h1>

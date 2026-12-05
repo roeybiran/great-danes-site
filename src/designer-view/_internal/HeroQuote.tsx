@@ -1,4 +1,4 @@
-import { Center, Cover } from '@roeybiran/every-layout-styled-components';
+import { Center, Cover } from '@/components/everyLayout';
 import styled from 'styled-components';
 import StaggeredText from '../../components/StaggeredText';
 

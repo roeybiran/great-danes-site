@@ -1,4 +1,4 @@
-import { Stack } from '@roeybiran/every-layout-styled-components';
+import { Stack } from '@/components/everyLayout';
 import React from 'react';
 import ImageSegment from './ImageSegment';
 import TextSegment from './TextSegment';

@@ -1,4 +1,4 @@
-import { Center, Stack } from '@roeybiran/every-layout-styled-components';
+import { Center, Stack } from '@/components/everyLayout';
 import { useRef } from 'react';
 import styled from 'styled-components';
 import BackToTop from '../components/BackToTop';

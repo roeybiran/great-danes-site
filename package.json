@@ -5,35 +5,35 @@
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
-		"lint": "next lint",
-		"tsc": "tsc --noEmit"
+		"lint": "eslint .",
+		"tsc": "tsc --noEmit",
+		"deploy": "npm run build && wrangler deploy"
 	},
 	"dependencies": {
-		"@react-three/drei": "^8.4.0",
-		"@react-three/fiber": "^7.0.24",
+		"@emotion/is-prop-valid": "^1.4.0",
+		"@react-three/drei": "^10.7.9",
+		"@react-three/fiber": "^9.8.2",
 		"@roeybiran/every-layout-styled-components": "^2.0.2",
-		"glob": "^7.2.0",
+		"glob": "^15.0.0",
 		"gray-matter": "^4.0.3",
-		"leva": "^0.9.18",
-		"markdown-to-jsx": "^7.1.6",
-		"next": "12.0.8",
-		"react": "17.0.2",
-		"react-dom": "17.0.2",
+		"leva": "^0.10.1",
+		"markdown-to-jsx": "^9.11.0",
+		"next": "^16.5.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"sanitize.css": "^13.0.0",
-		"sharp": "^0.29.3",
-		"styled-components": "^5.3.3",
-		"three": "^0.136.0"
+		"sharp": "^0.35.6",
+		"styled-components": "^6.7.0",
+		"three": "^0.187.0"
 	},
 	"devDependencies": {
-		"@types/glob": "^7.2.0",
-		"@types/node": "^17.0.9",
-		"@types/react": "17.0.38",
-		"@types/sharp": "^0.29.5",
-		"@types/styled-components": "^5.1.20",
-		"@types/three": "^0.136.1",
-		"babel-plugin-styled-components": "^2.0.2",
-		"eslint": "8.7.0",
-		"eslint-config-next": "12.0.8",
-		"typescript": "4.5.4"
+		"@types/node": "^26.6.11",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@types/three": "^0.187.0",
+		"eslint": "^10.16.0",
+		"eslint-config-next": "^16.5.0",
+		"typescript": "^6.0.3",
+		"wrangler": "^4.171.0"
 	}
 }

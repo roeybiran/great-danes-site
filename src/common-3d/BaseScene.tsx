@@ -5,12 +5,7 @@ import Loading from './Loading';
 
 export default function BaseScene({ children }: { children: React.ReactNode }) {
 	return (
-		<Canvas
-			shadows={true}
-			onCreated={(state) => {
-				state.gl.pixelRatio = window.devicePixelRatio;
-			}}
-		>
+		<Canvas shadows={true}>
 			<Suspense fallback={<Loading />}>{children}</Suspense>
 			<Helpers />
 		</Canvas>

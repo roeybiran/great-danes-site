@@ -1,4 +1,4 @@
-import { Stack } from '@roeybiran/every-layout-styled-components';
+import { Stack } from '@/components/everyLayout';
 import Link from 'next/link';
 import ExternalLink from '../../components/ExternalLink';
 import type fetchSingleProduct from '../getProps';
@@ -17,17 +17,17 @@ export default function Summary(props: Props) {
 		materials,
 	} = props;
 	return (
-		<Stack as="dl" data-stagger>
-			<div>
+        <Stack as="dl" data-stagger>
+            <div>
 				<dt>Design</dt>
 				<dd>
 					<Link href={`/archive/${designer.slug}`}>
-						<a>{designer.name}</a>
+						{designer.name}
 					</Link>
 					, {date}
 				</dd>
 			</div>
-			{manufacturer && (
+            {manufacturer && (
 				<div>
 					<dt>Production</dt>
 					<dd>
@@ -39,28 +39,28 @@ export default function Summary(props: Props) {
 					</dd>
 				</div>
 			)}
-			{dimensions && (
+            {dimensions && (
 				<div>
 					<dt>Dimensions</dt>
 					<dd>{dimensions}</dd>
 				</div>
 			)}
-			<div>
+            <div>
 				<dt>Type</dt>
 				{categories.map((x) => (
 					<dd key={x}>{upperCaseFirst(x)}</dd>
 				))}
 			</div>
-			<div>
+            <div>
 				<dt>Materials</dt>
 				{materials.map((x) => (
 					<dd key={x}>
 						<Link href="/craft">
-							<a>{upperCaseFirst(x)}</a>
+							{upperCaseFirst(x)}
 						</Link>
 					</dd>
 				))}
 			</div>
-		</Stack>
-	);
+        </Stack>
+    );
 }

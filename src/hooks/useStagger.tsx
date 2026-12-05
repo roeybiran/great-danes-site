@@ -1,7 +1,7 @@
 import { RefObject, useEffect } from 'react';
 
 export default function useStagger(
-  rootRef: RefObject<HTMLElement>,
+  rootRef: RefObject<HTMLElement | null>,
   inViewOnly = true
 ) {
   useEffect(() => {

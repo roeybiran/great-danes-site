@@ -1,8 +1,8 @@
 import DefaultMeta from '../components/DefaultMeta';
 import SearchResultsSection from '../search-view/SearchResultsSection';
 import useDebounce from '../hooks/useDebounce';
-import { Center, Stack } from '@roeybiran/every-layout-styled-components';
-import { useEffect, useState } from 'react';
+import { Center, Stack } from '@/components/everyLayout';
+import { useMemo, useState } from 'react';
 import styled from 'styled-components';
 import type { InferGetStaticPropsType } from 'next';
 import fetchAllItems from '../lib/fetchAllItems';
@@ -20,29 +20,11 @@ export default function Search({
 	data,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
 	const [query, setQuery] = useState('');
-	const [results, setResults] = useState<SearchResult[]>([]);
-	const [isLoading, setIsLoading] = useState(false);
 	const debouncedQuery = useDebounce(normalized(query), 500);
 
-	const noResults = results.length === 0;
-	const noQuery = debouncedQuery.length === 0;
-
-	let message = null;
-	if (noResults && !noQuery && !isLoading) {
-		message = 'No results. Try a different search term.';
-	} else if (noResults && noQuery) {
-		message = 'Search for designers, products...';
-	} else if (isLoading) {
-		message = 'Loading';
-	}
-
-	useEffect(() => {
-		if (debouncedQuery.length === 0) {
-			setResults([]);
-			return;
-		}
-		setIsLoading(true);
-		const results = [...data, ...data.flatMap((d) => d.products)]
+	const results = useMemo<SearchResult[]>(() => {
+		if (debouncedQuery.length === 0) return [];
+		return [...data, ...data.flatMap((d) => d.products)]
 			.filter((d) => d.searchString.includes(debouncedQuery))
 			.map((item) => ({
 				label: item.name,
@@ -51,9 +33,17 @@ export default function Search({
 				slug: item.slug,
 				type: item.type,
 			}));
-		setResults(results);
-		setIsLoading(false);
 	}, [debouncedQuery, data]);
+
+	const noResults = results.length === 0;
+	const noQuery = debouncedQuery.length === 0;
+
+	let message = null;
+	if (noResults && !noQuery) {
+		message = 'No results. Try a different search term.';
+	} else if (noResults && noQuery) {
+		message = 'Search for designers, products...';
+	}
 
 	return (
 		<>
@@ -75,7 +65,7 @@ export default function Search({
 								}}
 							/>
 						</form>
-						<Stack aria-live="polite" aria-busy={isLoading}>
+						<Stack aria-live="polite">
 							{message && <p className="message">{message}</p>}
 							<SearchResultsSection
 								results={results.filter((x) => x.type === 'designer')}
