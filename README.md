@@ -1,5 +1,3 @@
 # Great Danes
 
-## TODO
-
-- Make a `<DefaultCenter/>` for `<Center>`.
+Built with [Next.js](https://nextjs.org/).
