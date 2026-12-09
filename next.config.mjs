@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-module.exports = {
+const nextConfig = {
   output: 'export',
   // Cloudflare Workers serves the export as static files and has no
   // Next.js image optimizer, so images are served as-is.
@@ -10,3 +10,5 @@ module.exports = {
     styledComponents: true,
   },
 };
+
+export default nextConfig;
