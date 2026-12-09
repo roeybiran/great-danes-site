@@ -7,7 +7,7 @@
 		"start": "next start",
 		"lint": "eslint .",
 		"tsc": "tsc --noEmit",
-		"deploy": "cf deploy"
+		"deploy": "next build && cf deploy ./out"
 	},
 	"dependencies": {
 		"@emotion/is-prop-valid": "^1.4.0",
